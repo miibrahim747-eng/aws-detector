@@ -76,5 +76,3 @@ EC2 security groups (open 0.0.0.0/0 ports), RDS public access, CloudTrail/GuardD
 On Vercel, live AWS scanning is automatically disabled and no AWS keys are needed (never add any).
 Scan results live in temporary storage and reset when the serverless instance restarts - fine for a demo.
 Vercel auto-detects the Flask `app` in `app.py`; no `vercel.json` is needed. CSS is inlined so no static folder is required.
-
-project created by javid Ahamed
