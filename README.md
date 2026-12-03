@@ -1,4 +1,4 @@
-# AI-Based AWS Cloud Security Misconfiguration Detection System
+# AI-Based AWS Cloud Security Misconfiguration Detection System by Javid Ahamed
 
 Scans AWS **S3** and **IAM** for security misconfigurations, classifies each issue as
 **Critical / High / Medium / Low** using rules plus a **Machine Learning** model, and shows the result
@@ -76,3 +76,5 @@ EC2 security groups (open 0.0.0.0/0 ports), RDS public access, CloudTrail/GuardD
 On Vercel, live AWS scanning is automatically disabled and no AWS keys are needed (never add any).
 Scan results live in temporary storage and reset when the serverless instance restarts - fine for a demo.
 Vercel auto-detects the Flask `app` in `app.py`; no `vercel.json` is needed. CSS is inlined so no static folder is required.
+
+project created by javid Ahamed
