@@ -1,0 +1,55 @@
+{
+  "accuracy": 0.9025,
+  "train_rows": 6400,
+  "test_rows": 1600,
+  "feature_importance": {
+    "public_exposure": 0.3058,
+    "privilege_level": 0.23,
+    "data_sensitivity": 0.1229,
+    "key_age_days": 0.0921,
+    "mfa_missing": 0.0682,
+    "unused_days": 0.0665,
+    "wildcard_scope": 0.0495,
+    "encryption_missing": 0.0394,
+    "logging_missing": 0.0257
+  },
+  "report": {
+    "Low": {
+      "precision": 0.71875,
+      "recall": 0.8214285714285714,
+      "f1-score": 0.7666666666666667,
+      "support": 28.0
+    },
+    "Medium": {
+      "precision": 0.8587786259541985,
+      "recall": 0.8395522388059702,
+      "f1-score": 0.8490566037735849,
+      "support": 268.0
+    },
+    "High": {
+      "precision": 0.8548057259713702,
+      "recall": 0.8548057259713702,
+      "f1-score": 0.8548057259713702,
+      "support": 489.0
+    },
+    "Critical": {
+      "precision": 0.9522643818849449,
+      "recall": 0.9546012269938651,
+      "f1-score": 0.9534313725490197,
+      "support": 815.0
+    },
+    "accuracy": 0.9025,
+    "macro avg": {
+      "precision": 0.8461496834526284,
+      "recall": 0.8675969407999442,
+      "f1-score": 0.8559900922401603,
+      "support": 1600.0
+    },
+    "weighted avg": {
+      "precision": 0.9027332143699721,
+      "recall": 0.9025,
+      "f1-score": 0.902537753190899,
+      "support": 1600.0
+    }
+  }
+}

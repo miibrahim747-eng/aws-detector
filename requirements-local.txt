@@ -1,0 +1,5 @@
+# For running locally, including live AWS scans and tests:  pip install -r requirements-local.txt
+-r requirements.txt
+boto3>=1.34
+pandas>=2.1
+pytest>=8.0

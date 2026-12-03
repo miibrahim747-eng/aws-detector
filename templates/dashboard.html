@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+{% if not scan %}
+  <section class="empty">
+    <h1>No scan yet</h1>
+    <p>Press <b>Run scan</b> (top right). Choose <b>Demo data</b> to try the system without AWS credentials.</p>
+  </section>
+{% else %}
+  <div class="meta">Account <b>{{ scan.meta.account_id }}</b> &middot; {{ scan.meta.region }} &middot;
+    {{ scan.meta.mode }} mode &middot; scanned {{ scan.meta.scanned_at }} &middot;
+    {% for k, v in scan.meta.resources.items() %}{{ v }} {{ k }}{% if not loop.last %}, {% endif %}{% endfor %}</div>
+
+  <section class="cards">
+    <div class="card posture">
+      <div class="lbl">Security posture</div>
+      <div class="big">{{ scan.summary.posture_score }}<small>/100</small></div>
+      <div class="bar"><i style="width:{{ scan.summary.posture_score }}%"></i></div>
+    </div>
+    {% for sev in ['Critical','High','Medium','Low'] %}
+    <a class="card sev {{ sev|lower }}" href="{{ url_for('findings_page', severity=sev) }}">
+      <div class="lbl">{{ sev }} risk</div><div class="big">{{ scan.summary.counts[sev] }}</div>
+    </a>
+    {% endfor %}
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <h2>Risk distribution</h2>
+      <div class="donutwrap">
+        <div class="donut" style="background:conic-gradient({{ donut }})"><span>{{ scan.summary.total }}<small>findings</small></span></div>
+        <ul class="legend">
+          {% for sev in ['Critical','High','Medium','Low'] %}
+          <li><i class="dot {{ sev|lower }}"></i>{{ sev }} <b>{{ scan.summary.counts[sev] }}</b></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>By service</h2>
+      {% for svc, c in by_service.items() %}
+        {% set t = c.values()|sum %}
+        <div class="svcrow"><span class="svcname">{{ svc }}</span>
+          <div class="stack">
+            {% for sev in ['Critical','High','Medium','Low'] if c[sev] %}
+              <i class="{{ sev|lower }}" style="width:{{ c[sev] / t * 100 }}%" title="{{ sev }}: {{ c[sev] }}"></i>
+            {% endfor %}
+          </div><b>{{ t }}</b></div>
+      {% endfor %}
+      {% if history|length > 1 %}
+      <h2 style="margin-top:22px">Posture trend</h2>
+      <svg viewBox="0 0 300 60" class="spark" role="img" aria-label="Posture score over time">
+        {% set n = history|length %}
+        <polyline fill="none" stroke="#2f6fed" stroke-width="2"
+          points="{% for h in history %}{{ (loop.index0 / (n-1) * 296 + 2)|round(1) }},{{ (58 - h.posture / 100 * 54)|round(1) }} {% endfor %}"/>
+      </svg>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Top risks <a class="more" href="{{ url_for('findings_page') }}">all findings &rarr;</a></h2>
+    <table>
+      <tr><th>Risk</th><th>Resource</th><th>Issue</th><th>ML score</th></tr>
+      {% for f in top %}
+      <tr><td><span class="pill {{ f.severity|lower }}">{{ f.severity }}</span></td>
+          <td>{{ f.service }} &middot; {{ f.resource }}</td><td>{{ f.title }}</td><td>{{ f.risk_score }}</td></tr>
+      {% endfor %}
+    </table>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <h2>Recent alerts <a class="more" href="{{ url_for('alerts_page') }}">view all &rarr;</a></h2>
+      <ul class="alerts">{% for a in recent_alerts %}<li>{{ a }}</li>{% else %}<li>No alerts.</li>{% endfor %}</ul>
+    </div>
+    <div class="panel">
+      <h2>AI model</h2>
+      {% if metrics %}
+        <p class="muted">Random Forest risk classifier &middot; hold-out accuracy
+          <b>{{ (metrics.accuracy * 100)|round(1) }}%</b> ({{ metrics.test_rows }} test rows, synthetic data)</p>
+        {% for name, imp in metrics.feature_importance.items() %}
+          <div class="fi"><span>{{ name.replace('_', ' ') }}</span><div><i style="width:{{ imp * 100 / 0.4 if imp < 0.4 else 100 }}%"></i></div><b>{{ (imp * 100)|round(1) }}%</b></div>
+        {% endfor %}
+      {% else %}<p class="muted">Model metrics appear after the first scan.</p>{% endif %}
+    </div>
+  </section>
+
+  <section class="actions">
+    <a class="btn ghost" href="{{ url_for('report_html') }}" target="_blank">HTML report</a>
+    <a class="btn ghost" href="{{ url_for('report_csv') }}">Download CSV</a>
+    <a class="btn ghost" href="{{ url_for('report_json') }}">Download JSON</a>
+  </section>
+{% endif %}
+{% endblock %}

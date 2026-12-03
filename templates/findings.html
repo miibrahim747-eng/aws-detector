@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Findings{% endblock %}
+{% block content %}
+<h1>Findings <small class="muted">({{ findings|length }} shown)</small></h1>
+<form method="get" class="filters">
+  <select name="severity" onchange="this.form.submit()">
+    <option value="">All risk levels</option>
+    {% for s in severities %}<option {{ 'selected' if s == sev }}>{{ s }}</option>{% endfor %}
+  </select>
+  <select name="service" onchange="this.form.submit()">
+    <option value="">All services</option>
+    {% for s in ['S3','IAM'] %}<option {{ 'selected' if s == svc }}>{{ s }}</option>{% endfor %}
+  </select>
+  <a href="{{ url_for('findings_page') }}" class="muted">reset</a>
+</form>
+{% for f in findings %}
+<details class="finding {{ f.severity|lower }}">
+  <summary>
+    <span class="pill {{ f.severity|lower }}">{{ f.severity }}</span>
+    <b>{{ f.title }}</b>
+    <span class="res">{{ f.service }} &middot; {{ f.resource }}</span>
+    <span class="score" title="ML expected risk score">{{ f.risk_score }}</span>
+  </summary>
+  <div class="body">
+    <p>{{ f.description }}</p>
+    <p><b>How to fix:</b> <code>{{ f.recommendation }}</code></p>
+    <p class="muted">Rule {{ f.rule_id }} &middot; rule severity {{ f.rule_severity }} &middot;
+      ML prediction {{ f.ml_severity }} ({{ (f.ml_confidence * 100)|round|int }}% confidence)
+      {% if f.escalated_by_ml %}&middot; <b>escalated by ML</b>{% endif %}</p>
+  </div>
+</details>
+{% else %}<p class="muted">No findings match.</p>{% endfor %}
+{% endblock %}

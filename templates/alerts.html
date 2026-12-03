@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Alerts{% endblock %}
+{% block content %}
+<h1>Security alerts</h1>
+<p class="muted">Critical and High findings are logged to <code>data/alerts.log</code>.
+  {% if scan and scan.meta.email_status %}E-mail status for last scan: <b>{{ scan.meta.email_status }}</b>.{% endif %}</p>
+<div class="panel"><ul class="alerts">
+  {% for line in log %}<li>{{ line }}</li>{% else %}<li>No alerts yet. Run a scan.</li>{% endfor %}
+</ul></div>
+{% endblock %}
