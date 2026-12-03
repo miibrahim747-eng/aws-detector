@@ -1,4 +1,4 @@
-# AI-Based AWS Cloud Security Misconfiguration Detection System by Javid Ahamed
+# AI-Based AWS Cloud Security Misconfiguration Detection System 
 
 Scans AWS **S3** and **IAM** for security misconfigurations, classifies each issue as
 **Critical / High / Medium / Low** using rules plus a **Machine Learning** model, and shows the result
